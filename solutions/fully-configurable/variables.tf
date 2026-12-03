@@ -186,7 +186,7 @@ variable "chart_version" {
   description = "The version of the agent helm chart to deploy."
   type        = string
   # This version is automatically managed by renovate automation - do not remove the registryUrl comment on next line
-  default  = "1.121.7" # registryUrl: charts.sysdig.com
+  default  = "1.124.0" # registryUrl: charts.sysdig.com
   nullable = false
 }
 
@@ -215,7 +215,7 @@ variable "agent_image_tag_digest" {
   description = "The image tag or digest of agent image to use. If using digest, it must be in the format of `X.Y.Z@sha256:xxxxx`. This version must match the version being used in the `kernel_module_image_digest`."
   type        = string
   # This version is automatically managed by renovate automation - do not remove the datasource comment on next line
-  default  = "14.8.3@sha256:28657b9b570724c472d53f3183e27d07b119b829a81d4456f09a762dd35a7e8b" # datasource: icr.io/ext/sysdig/agent-slim
+  default  = "14.9.0@sha256:be2d808d8f552aad908a236249be3e63c9ca860668603bd2a79111867c92f879" # datasource: icr.io/ext/sysdig/agent-slim
   nullable = false
 }
 
@@ -223,7 +223,7 @@ variable "kernel_module_image_digest" {
   description = "The image digest to use for the agent kernel module used by the initContainer. Must be in the format of `X.Y.Z@sha256:xxxxx`. This version must match the version being used in the `agent_image_tag_digest`. Note: Only digest format is supported; image tag is not supported."
   type        = string
   # This version is automatically managed by renovate automation - do not remove the datasource comment on next line
-  default  = "14.8.3@sha256:147972f022ec55ce6df8a8e46910d2f3f07ee76d1a14a4adfde4d3fccb91affb" # datasource: icr.io/ext/sysdig/agent-kmodule
+  default  = "14.9.0@sha256:ae423db571fb9cb1ba93ff4ca65e190baae12c8918257eb8bb1dffa51e04cb25" # datasource: icr.io/ext/sysdig/agent-kmodule
   nullable = false
   validation {
     condition     = can(regex("^\\d+\\.\\d+\\.\\d+@sha256:[a-f0-9]{64}$", var.kernel_module_image_digest))
@@ -388,7 +388,7 @@ variable "cluster_shield_image_tag_digest" {
   description = "The image tag or digest to pull for the Cluster Shield component. If using digest, it must be in the format of `X.Y.Z@sha256:xxxxx`."
   type        = string
   # This version is automatically managed by renovate automation - do not remove the datasource comment on next line
-  default = "1.27.0@sha256:ee2af2295cea2de9a38b9e4f93148ae6f185c4bff1f5f32c013682d086690daf" # datasource: icr.io/ext/sysdig/cluster-shield
+  default = "1.28.0@sha256:2b73ad1e7ebb194e957e7d8067801bda6b2f4011a212114332b56bb46f724a97" # datasource: icr.io/ext/sysdig/cluster-shield
 }
 
 variable "cluster_shield_image_repository" {
