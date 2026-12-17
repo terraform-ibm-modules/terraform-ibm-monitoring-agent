@@ -373,8 +373,8 @@ variable "agent_mode" {
   description = "The operational mode for the monitoring agent. [Learn more](https://docs.sysdig.com/en/docs/administration/configure-agent-modes/)."
   default     = null
   validation {
-    condition     = var.agent_mode == null ? true : contains(["monitor", "monitor_light", "troubleshooting"], var.agent_mode)
-    error_message = "agent_mode must be one of 'monitor', 'monitor_light', 'troubleshooting', or null."
+    condition     = var.agent_mode == null ? true : contains(["monitor", "monitor_light", "troubleshooting", "secure_light"], var.agent_mode)
+    error_message = "agent_mode must be one of 'monitor', 'monitor_light', 'troubleshooting', 'secure_light', or null."
   }
 }
 

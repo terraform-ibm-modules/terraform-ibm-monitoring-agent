@@ -343,6 +343,11 @@
                   "displayname": "Troubleshooting",
                   "value": "troubleshooting",
                   "description": "Enhanced metrics including HTTP request data for debugging"
+                },
+                {
+                  "displayname": "Secure Light",
+                  "value": "secure_light",
+                  "description": "Security features only (runtime policies, activity audit), no metrics collection, for lower resource usage"
                 }
               ]
             },
