@@ -168,7 +168,7 @@ variable "chart_version" {
   description = "The version of the agent helm chart to deploy."
   type        = string
   # This version is automatically managed by renovate automation - do not remove the registryUrl comment on next line
-  default  = "1.121.7" # registryUrl: charts.sysdig.com
+  default  = "1.126.2" # registryUrl: charts.sysdig.com
   nullable = false
 }
 
@@ -197,7 +197,7 @@ variable "agent_image_tag_digest" {
   description = "The image tag or digest of agent image to use. If using digest, it must be in the format of `X.Y.Z@sha256:xxxxx`. This version must match the version being used in the `kernel_module_image_digest`."
   type        = string
   # This version is automatically managed by renovate automation - do not remove the datasource comment on next line
-  default  = "14.8.3@sha256:28657b9b570724c472d53f3183e27d07b119b829a81d4456f09a762dd35a7e8b" # datasource: icr.io/ext/sysdig/agent-slim
+  default  = "14.9.1@sha256:2ed47e798b7082642ec0f7028bf176a5b3e626c7b533aa0c75e497c1a6a22f9d" # datasource: icr.io/ext/sysdig/agent-slim
   nullable = false
 }
 
@@ -205,7 +205,7 @@ variable "kernel_module_image_digest" {
   description = "The image digest to use for the agent kernel module used by the initContainer. Must be in the format of `X.Y.Z@sha256:xxxxx`. This version must match the version being used in the `agent_image_tag_digest`. Note: Only digest format is supported; image tag is not supported."
   type        = string
   # This version is automatically managed by renovate automation - do not remove the datasource comment on next line
-  default  = "14.8.3@sha256:147972f022ec55ce6df8a8e46910d2f3f07ee76d1a14a4adfde4d3fccb91affb" # datasource: icr.io/ext/sysdig/agent-kmodule
+  default  = "14.9.1@sha256:3f86bc26e250bf0ddc9410a03e77519a14619f425a07d8ff972a121cce219cc9" # datasource: icr.io/ext/sysdig/agent-kmodule
   nullable = false
   validation {
     condition     = can(regex("^\\d+\\.\\d+\\.\\d+@sha256:[a-f0-9]{64}$", var.kernel_module_image_digest))
@@ -405,8 +405,8 @@ variable "agent_mode" {
   description = "The operational mode for the monitoring agent. [Learn more](https://docs.sysdig.com/en/docs/administration/configure-agent-modes/)."
   default     = null
   validation {
-    condition     = var.agent_mode == null ? true : contains(["monitor", "monitor_light", "troubleshooting"], var.agent_mode)
-    error_message = "agent_mode must be one of 'monitor', 'monitor_light', 'troubleshooting', or null."
+    condition     = var.agent_mode == null ? true : contains(["monitor", "monitor_light", "troubleshooting", "secure_light"], var.agent_mode)
+    error_message = "agent_mode must be one of 'monitor', 'monitor_light', 'troubleshooting', 'secure_light', or null."
   }
 }
 
@@ -431,7 +431,7 @@ variable "cluster_shield_image_tag_digest" {
   description = "The image tag or digest to pull for the Cluster Shield component. If using digest, it must be in the format of `X.Y.Z@sha256:xxxxx`."
   type        = string
   # This version is automatically managed by renovate automation - do not remove the datasource comment on next line
-  default = "1.27.0@sha256:ee2af2295cea2de9a38b9e4f93148ae6f185c4bff1f5f32c013682d086690daf" # datasource: icr.io/ext/sysdig/cluster-shield
+  default = "1.28.1@sha256:469f6b61e102f7ff6c73bcd201a58f235cb8d546870bf792d5148613fcff0db5" # datasource: icr.io/ext/sysdig/cluster-shield
 }
 
 variable "cluster_shield_image_repository" {
