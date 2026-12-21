@@ -6,7 +6,7 @@ terraform {
   required_providers {
     ibm = {
       source  = "ibm-cloud/ibm"
-      version = ">= 1.79.2"
+      version = ">= 2.11.0"
     }
     helm = {
       source  = "hashicorp/helm"
